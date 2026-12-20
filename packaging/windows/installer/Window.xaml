@@ -1,0 +1,157 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Installation de Workyt Ultra" Width="872" Height="586"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" WindowStyle="None"
+        AllowsTransparency="True" Background="Transparent" TextOptions.TextFormattingMode="Ideal"
+        FontFamily="pack://application:,,,/fonts/#Montserrat, Segoe UI" FontSize="14" Foreground="#1A1512">
+  <Window.Resources>
+    <FontFamily x:Key="Display">pack://application:,,,/fonts/#Funnel Display, Segoe UI</FontFamily>
+    <Style TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#574E48"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="14,10"/>
+      <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Grid>
+              <Border x:Name="Base" CornerRadius="26" Background="{TemplateBinding Background}"/>
+              <Border x:Name="Hover" CornerRadius="26" Background="#14000000" Opacity="0"/>
+              <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hover" Property="Opacity" Value="1"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Hover" Property="Background" Value="#28000000"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <DrawingBrush x:Key="Dots" TileMode="Tile" Viewport="0,0,18,18" ViewportUnits="Absolute" Viewbox="0,0,18,18" ViewboxUnits="Absolute">
+      <DrawingBrush.Drawing>
+        <GeometryDrawing Brush="#37B85E22"><GeometryDrawing.Geometry><EllipseGeometry Center="9,9" RadiusX="1" RadiusY="1"/></GeometryDrawing.Geometry></GeometryDrawing>
+      </DrawingBrush.Drawing>
+    </DrawingBrush>
+  </Window.Resources>
+  <Viewbox>
+    <Grid Width="872" Height="586" x:Name="Surface">
+      <Border Margin="16" CornerRadius="26" BorderBrush="#E8E0D6" BorderThickness="1" Background="#FDFAF4">
+        <Border.Effect><DropShadowEffect Color="#38220C" BlurRadius="18" ShadowDepth="4" Opacity="0.18"/></Border.Effect>
+      </Border>
+      <Grid Margin="17">
+        <Grid.RowDefinitions><RowDefinition Height="84"/><RowDefinition/><RowDefinition Height="66"/></Grid.RowDefinitions>
+        <Grid x:Name="Caption" Background="Transparent">
+          <Image x:Name="Logo" Width="183" Margin="31,0,0,0" HorizontalAlignment="Left" AutomationProperties.Name="Workyt Ultra" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,24,0" VerticalAlignment="Center">
+            <Button x:Name="Minimize" Width="36" Height="36" Padding="0" ToolTip="Réduire" AutomationProperties.Name="Réduire">
+              <Path Stroke="#574E48" StrokeThickness="1.6" Data="M0,6 H13"/>
+            </Button>
+            <Button x:Name="Close" Width="36" Height="36" Padding="0" ToolTip="Fermer" AutomationProperties.Name="Fermer">
+              <Path Stroke="#574E48" StrokeThickness="1.6" Data="M0,0 L12,12 M12,0 L0,12"/>
+            </Button>
+          </StackPanel>
+        </Grid>
+        <Grid Grid.Row="1" Margin="42,4,30,12">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="416"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Grid Margin="0,12,24,12" x:Name="Copy">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" Margin="0,2,0,20">
+              <Rectangle Width="29" Height="1" Fill="#BDAEA2" Margin="0,0,11,0"/>
+              <TextBlock x:Name="Eyebrow" FontFamily="Consolas" FontSize="12" Foreground="#955128" Text="01   INSTALLATION"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1">
+              <TextBlock x:Name="TitleOne" FontFamily="{StaticResource Display}" FontSize="45" LineHeight="48" LineStackingStrategy="BlockLineHeight">Bienvenue sur</TextBlock>
+              <TextBlock x:Name="TitleTwo" FontFamily="{StaticResource Display}" FontSize="46" FontWeight="Bold" LineHeight="51" LineStackingStrategy="BlockLineHeight">Workyt Ultra</TextBlock>
+              <Path x:Name="Underline" Data="M2,7 Q92,-4 240,4 Q134,2 4,11 Z" Fill="#FF792B" HorizontalAlignment="Left" Margin="0,-3,0,0"/>
+            </StackPanel>
+            <TextBlock x:Name="Description" Grid.Row="2" FontSize="15" Foreground="#5D544F" LineHeight="23" TextWrapping="Wrap" Margin="0,20,5,0"/>
+            <CheckBox x:Name="Desktop" Grid.Row="3" Cursor="Hand" VerticalAlignment="Center" FontSize="13.5" Content="Créer un raccourci sur le Bureau">
+              <CheckBox.Template>
+                <ControlTemplate TargetType="CheckBox">
+                  <StackPanel Orientation="Horizontal" Background="Transparent">
+                    <Border x:Name="Box" Width="20" Height="20" CornerRadius="6" BorderThickness="1.4" Background="White" BorderBrush="#BDB2A9">
+                      <Path x:Name="Tick" Stroke="White" StrokeThickness="2" StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" Data="M0,5 L4,9 L11,1"/>
+                    </Border>
+                    <ContentPresenter VerticalAlignment="Center" Margin="10,0,0,0"/>
+                  </StackPanel>
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#FF6A1A"/></Trigger>
+                    <Trigger Property="IsChecked" Value="True">
+                      <Setter TargetName="Box" Property="Background" Value="#EA590E"/>
+                      <Setter TargetName="Box" Property="BorderBrush" Value="#EA590E"/>
+                      <Setter TargetName="Tick" Property="Opacity" Value="1"/>
+                    </Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </CheckBox.Template>
+            </CheckBox>
+            <StackPanel Grid.Row="3" x:Name="Activity" Visibility="Collapsed" VerticalAlignment="Center" Margin="0,0,32,0">
+              <Border x:Name="Rail" Height="9" Background="#F1E9DF" CornerRadius="5" ClipToBounds="True">
+                <Border Width="110" HorizontalAlignment="Left" Background="#FF6A1A" CornerRadius="5">
+                  <Border.RenderTransform><TranslateTransform x:Name="Glide"/></Border.RenderTransform>
+                </Border>
+              </Border>
+              <TextBlock Text="Installation en cours…" FontSize="13" Margin="0,12,0,0" Foreground="#645851"/>
+            </StackPanel>
+            <StackPanel Grid.Row="4" Orientation="Horizontal" x:Name="Actions">
+              <Button x:Name="Primary" IsDefault="True" Height="52" Padding="24,0" Foreground="White" FontSize="15" FontWeight="Bold">
+                <Button.Background>
+                  <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.5">
+                    <GradientStop Color="#FC6817" Offset="0"/><GradientStop Color="#E44B00" Offset="1"/>
+                  </LinearGradientBrush>
+                </Button.Background>
+                <Button.Effect><DropShadowEffect Color="#F06415" Direction="270" ShadowDepth="4" BlurRadius="0" Opacity=".42"/></Button.Effect>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock x:Name="PrimaryText" Text="Installer Workyt Ultra"/>
+                  <Path Margin="15,0,0,0" Data="M0,7 H15 M9,1 L15,7 L9,13" Stroke="White" StrokeThickness="2" StrokeLineJoin="Round" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Button x:Name="Secondary" Content="Annuler" Margin="14,0,0,0" Height="44"/>
+            </StackPanel>
+          </Grid>
+          <Grid Grid.Column="1" x:Name="Scene">
+            <Border CornerRadius="29" Background="#FFE5BF"/>
+            <Border CornerRadius="29" Background="{StaticResource Dots}"/>
+            <Ellipse Width="263" Height="263" Fill="#FFF3D9"/>
+            <Canvas Width="350" Height="386">
+              <Path Canvas.Left="82" Canvas.Top="335" Fill="#18A2581A" Data="M0,8 C0,-4 188,-4 188,8 C188,21 0,21 0,8"/>
+              <Image x:Name="Foxy" Width="305" Height="313" Canvas.Left="18" Canvas.Top="50" RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.9"/>
+              <Path Canvas.Left="279" Canvas.Top="75" Fill="#FF7C25" Data="M0,16 Q14,16 16,0 Q18,16 32,16 Q18,18 16,32 Q14,18 0,16Z"/>
+              <Path Canvas.Left="66" Canvas.Top="291" Fill="#FF7C25" Data="M0,11 Q9,10 11,0 Q12,10 22,11 Q12,13 11,22 Q9,12 0,11Z"/>
+              <Border Canvas.Left="33" Canvas.Top="54" RenderTransformOrigin="0.5,0.5" Width="69" Height="61" CornerRadius="17" Background="White" BorderBrush="#EEE0CE" BorderThickness="1">
+                <Border.RenderTransform><RotateTransform Angle="-12"/></Border.RenderTransform>
+                <TextBlock FontFamily="Cambria Math" FontSize="29" Foreground="#7948D6" HorizontalAlignment="Center" VerticalAlignment="Center">π</TextBlock>
+              </Border>
+              <Border Canvas.Left="258" Canvas.Top="259" RenderTransformOrigin="0.5,0.5" Width="65" Height="60" CornerRadius="17" Background="White" BorderBrush="#EEE0CE" BorderThickness="1">
+                <Border.RenderTransform><RotateTransform Angle="11"/></Border.RenderTransform>
+                <Viewbox Width="33" Height="33">
+                  <Canvas Width="36" Height="36">
+                    <Ellipse Width="35" Height="14" Canvas.Top="11" Stroke="#1783B8" StrokeThickness="1.9"/>
+                    <Ellipse Width="35" Height="14" Canvas.Top="11" Stroke="#1783B8" StrokeThickness="1.9" RenderTransform="0.5,0.866,-0.866,0.5,0,0" RenderTransformOrigin="0.5,0.5"/>
+                    <Ellipse Width="35" Height="14" Canvas.Top="11" Stroke="#1783B8" StrokeThickness="1.9" RenderTransform="0.5,-0.866,0.866,0.5,0,0" RenderTransformOrigin="0.5,0.5"/>
+                    <Ellipse Width="6" Height="6" Canvas.Left="14.5" Canvas.Top="15" Fill="#1783B8"/>
+                  </Canvas>
+                </Viewbox>
+              </Border>
+              <Border x:Name="Success" Visibility="Collapsed" Canvas.Top="26" Canvas.Left="148" Width="52" Height="52" Background="#317C3B" CornerRadius="26" BorderThickness="3" BorderBrush="White">
+                <Path x:Name="Done" Stroke="White" StrokeThickness="3.5" Data="M0,10 L8,18 L24,1" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+            </Canvas>
+          </Grid>
+        </Grid>
+        <Border Grid.Row="2" Margin="38,10,32,0" BorderBrush="#E8E0D6" BorderThickness="0,1,0,0">
+          <DockPanel VerticalAlignment="Center" LastChildFill="False">
+            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+              <Path Stroke="#706761" StrokeThickness="1.45" StrokeLineJoin="Round" Width="16" VerticalAlignment="Center" Data="M1,3 L8,0 15,3 15,8 Q15,12 8,16 Q1,12 1,8 Z M5,7 L7,9 11,5"/>
+              <TextBlock x:Name="Footer" FontSize="12" Foreground="#635E5A" Margin="9,0,0,0" Text="Pour ta session Windows"/>
+            </StackPanel>
+            <TextBlock x:Name="Version" DockPanel.Dock="Right" FontSize="12" Foreground="#635E5A"/>
+          </DockPanel>
+        </Border>
+      </Grid>
+    </Grid>
+  </Viewbox>
+</Window>

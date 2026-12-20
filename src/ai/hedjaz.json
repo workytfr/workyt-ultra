@@ -1,0 +1,11 @@
+{
+  "palette":"lagon",
+  "actions":[
+    {"type":"titre","texte":"Les Quraych et les débuts de l’islam"},
+    {"type":"texte","texte":"Vers 600, les Quraych sont une tribu influente de La Mecque. En 622, Muhammad et ses compagnons quittent cette ville pour Yathrib, appelée ensuite Médine. Cette migration est l’Hégire."},
+    {"type":"carte","fond":"Moyen-Orient","titre":"Le Hedjaz au VIIᵉ siècle","sans_frontieres":true,"villes":["La Mecque","Médine","Taïf"],"batailles":[["Badr",624],["Uhud",625],["Fossé",627]]},
+    {"type":"section","texte":"Trois affrontements après l’Hégire"},
+    {"type":"texte","texte":"**624 · Badr** — Les musulmans de Médine battent les Mecquois.\n**625 · Uhud** — Les Mecquois prennent l’avantage près de Médine.\n**627 · Le Fossé** — Les Quraych et leurs alliés lèvent le siège de Médine."},
+    {"type":"retenir","texte":"La Mecque est le centre des Quraych. Médine et Taïf sont des repères régionaux. Les lieux de bataille sont approximatifs."}
+  ]
+}

@@ -1,0 +1,9 @@
+Données cartographiques embarquées (assets/maps), préparées par tools/build_maps.py
+
+- Natural Earth (naturalearthdata.com) : pays, lacs, fleuves, villes et leurs noms français.
+  Domaine public : « All versions of Natural Earth raster + vector map data ... are in the public domain. »
+- Régions, départements et régions d'avant 2015 : IGN Admin Express / INSEE,
+  via github.com/gregoiredavid/france-geojson. Licence Ouverte Etalab
+  (https://www.etalab.gouv.fr/licence-ouverte-open-licence). Mention de la source portée sur chaque carte.
+- Lieux historiques (assets/maps/historique.tsv) : liste rédigée pour Workyt Ultra
+  (noms et coordonnées géographiques, données factuelles).

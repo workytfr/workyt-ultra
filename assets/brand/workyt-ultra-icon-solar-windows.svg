@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <clipPath id="squircleClip">
+      <rect x="64" y="64" width="896" height="896" rx="208" ry="208"/>
+    </clipPath>
+
+    <linearGradient id="solarBg" x1="8%" y1="0%" x2="92%" y2="100%">
+      <stop offset="0%" stop-color="#FF8C24"/>
+      <stop offset="38%" stop-color="#FF471A"/>
+      <stop offset="72%" stop-color="#E61C78"/>
+      <stop offset="100%" stop-color="#7B2FF7"/>
+    </linearGradient>
+
+    <radialGradient id="solarGlow" cx="28%" cy="22%" r="64%">
+      <stop offset="0%" stop-color="#FFE28A" stop-opacity="0.52"/>
+      <stop offset="48%" stop-color="#FF6A1A" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="whiteUpper" x1="20%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFF0E6"/>
+    </linearGradient>
+
+    <linearGradient id="whiteLower" x1="10%" y1="15%" x2="92%" y2="95%">
+      <stop offset="0%" stop-color="#FFE3D6"/>
+      <stop offset="100%" stop-color="#F6C8FF"/>
+    </linearGradient>
+
+    <linearGradient id="bezelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+    </linearGradient>
+
+    <filter id="tileShadow" x="-15%" y="-12%" width="130%" height="132%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#4A0926" flood-opacity="0.34"/>
+    </filter>
+
+    <filter id="birdShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#58082C" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <rect x="64" y="64" width="896" height="896" rx="208" ry="208" fill="#E61C78" filter="url(#tileShadow)"/>
+
+  <g clip-path="url(#squircleClip)">
+    <rect x="64" y="64" width="896" height="896" fill="url(#solarBg)"/>
+    <rect x="64" y="64" width="896" height="896" fill="url(#solarGlow)"/>
+
+    <circle cx="512" cy="512" r="350" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2.5"/>
+
+    <g transform="translate(115, 130) scale(4.05)" filter="url(#birdShadow)">
+      <path fill="url(#whiteLower)" d="m34.13,76.62c1.12-.64,1.34-.13,1.66.96,3.1,10.25,9.03,18.82,16.49,26.27,6.55,6.54,14.2,11.73,22.35,16.17,18,9.8,37.31,15.67,57.31,19.64,9.96,1.98,20,3.41,30.07,4.63,1.29.16,2.61,0,3.92-.03.76.1,1.53.2,2.39.31-.13.33-.16.64-.33.76-12.79,9.03-26.21,16.72-42.02,19.07-19.57,2.91-37.88-1.05-54.98-10.69-14.81-8.36-26.51-19.87-33.89-35.38-6.17-12.96-7.38-26.42-3.58-40.29.14-.49.4-.95.6-1.43Z"/>
+      <path fill="url(#whiteUpper)" d="m34.13,76.62c2.65-9.87,8.34-17.99,14.83-25.62,3.8-4.47,8.12-8.43,12.63-12.18,5.8-4.82,10.3-10.66,13.64-17.41.35-.7.7-1.39,1.03-2.04,1.14-.12,1.43.76,1.81,1.37,6.92,11.08,10.68,23.12,10.68,36.21,0,3.48-.45,6.97-1.23,10.4-.88,3.9-.83,3.87,2.7,5.42,5.37,2.35,10.6,4.95,15.37,8.42,5.17,3.77,8.89,8.63,11.2,14.54,3.91,10.01,8.9,19.36,15.98,27.51,8.96,10.31,20.02,17.28,33.14,21.02-1.31.02-2.63.18-3.92.03-10.07-1.23-20.11-2.65-30.07-4.63-19.99-3.98-39.31-9.85-57.31-19.64-8.15-4.44-15.8-9.62-22.35-16.17-7.46-7.45-13.39-16.02-16.49-26.27-.33-1.09-.55-1.6-1.66-.96Z"/>
+      <path fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1.35" stroke-linecap="round"
+            d="M34.8,76.9 C38.5,87.5 44.6,96.2 52.28,103.85 C58.83,110.39 66.48,115.58 74.63,120.02 C92.63,129.82 111.94,135.69 131.94,139.66 C141.9,141.64 151.94,143.07 162.01,144.29"/>
+    </g>
+
+    <path fill="#FFFFFF" d="M694,274 C698,311 711,324 748,328 C711,332 698,345 694,382 C690,345 677,332 640,328 C677,324 690,311 694,274 Z"/>
+    <path fill="#FFFFFF" fill-opacity="0.82" d="M760,254 C762,267 766,271 779,273 C766,275 762,279 760,292 C758,279 754,275 741,273 C754,271 758,267 760,254 Z"/>
+  </g>
+
+  <rect x="67" y="67" width="890" height="890" rx="205" ry="205" fill="none" stroke="url(#bezelGrad)" stroke-width="6"/>
+</svg>

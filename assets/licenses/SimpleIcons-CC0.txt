@@ -1,0 +1,4 @@
+Logos des fournisseurs d IA (assets/ai/) : Simple Icons, https://simpleicons.org
+Licence CC0 1.0 (domaine public). Les logos restent des marques de leurs propriétaires
+(Anthropic, OpenAI, Google, Mistral AI, OpenRouter, Ollama, LM Studio) ; ils servent
+uniquement a reconnaitre le service choisi.

@@ -1,0 +1,1122 @@
+[
+{
+"slug": "books",
+"fr": "Livres",
+"cat": "École"
+},
+{
+"slug": "open-book",
+"fr": "Livre ouvert",
+"cat": "École"
+},
+{
+"slug": "notebook",
+"fr": "Cahier",
+"cat": "École"
+},
+{
+"slug": "ledger",
+"fr": "Classeur",
+"cat": "École"
+},
+{
+"slug": "pencil",
+"fr": "Crayon",
+"cat": "École"
+},
+{
+"slug": "crayon",
+"fr": "Crayon de couleur",
+"cat": "École"
+},
+{
+"slug": "memo",
+"fr": "Mémo",
+"cat": "École"
+},
+{
+"slug": "straight-ruler",
+"fr": "Règle",
+"cat": "École"
+},
+{
+"slug": "triangular-ruler",
+"fr": "Équerre",
+"cat": "École"
+},
+{
+"slug": "paperclip",
+"fr": "Trombone",
+"cat": "École"
+},
+{
+"slug": "scissors",
+"fr": "Ciseaux",
+"cat": "École"
+},
+{
+"slug": "backpack",
+"fr": "Cartable",
+"cat": "École"
+},
+{
+"slug": "school",
+"fr": "École",
+"cat": "École"
+},
+{
+"slug": "graduation-cap",
+"fr": "Diplôme",
+"cat": "École"
+},
+{
+"slug": "bookmark",
+"fr": "Marque-page",
+"cat": "École"
+},
+{
+"slug": "pushpin",
+"fr": "Punaise",
+"cat": "École"
+},
+{
+"slug": "round-pushpin",
+"fr": "Épingle",
+"cat": "École"
+},
+{
+"slug": "calendar",
+"fr": "Calendrier",
+"cat": "École"
+},
+{
+"slug": "alarm-clock",
+"fr": "Réveil",
+"cat": "École"
+},
+{
+"slug": "hourglass-done",
+"fr": "Sablier",
+"cat": "École"
+},
+{
+"slug": "light-bulb",
+"fr": "Idée",
+"cat": "École"
+},
+{
+"slug": "magnifying-glass-tilted-left",
+"fr": "Loupe",
+"cat": "École"
+},
+{
+"slug": "abacus",
+"fr": "Boulier",
+"cat": "École"
+},
+{
+"slug": "artist-palette",
+"fr": "Palette",
+"cat": "École"
+},
+{
+"slug": "globe-showing-europe-africa",
+"fr": "Globe",
+"cat": "École"
+},
+{
+"slug": "world-map",
+"fr": "Carte du monde",
+"cat": "École"
+},
+{
+"slug": "speech-balloon",
+"fr": "Bulle",
+"cat": "École"
+},
+{
+"slug": "thought-balloon",
+"fr": "Pensée",
+"cat": "École"
+},
+{
+"slug": "bell",
+"fr": "Cloche",
+"cat": "École"
+},
+{
+"slug": "trophy",
+"fr": "Trophée",
+"cat": "École"
+},
+{
+"slug": "1st-place-medal",
+"fr": "Médaille d'or",
+"cat": "École"
+},
+{
+"slug": "sports-medal",
+"fr": "Médaille",
+"cat": "École"
+},
+{
+"slug": "bullseye",
+"fr": "Cible",
+"cat": "École"
+},
+{
+"slug": "puzzle-piece",
+"fr": "Puzzle",
+"cat": "École"
+},
+{
+"slug": "teacher",
+"fr": "Enseignant",
+"cat": "École"
+},
+{
+"slug": "student",
+"fr": "Élève",
+"cat": "École"
+},
+{
+"slug": "microscope",
+"fr": "Microscope",
+"cat": "Sciences"
+},
+{
+"slug": "telescope",
+"fr": "Télescope",
+"cat": "Sciences"
+},
+{
+"slug": "test-tube",
+"fr": "Éprouvette",
+"cat": "Sciences"
+},
+{
+"slug": "petri-dish",
+"fr": "Boîte de Petri",
+"cat": "Sciences"
+},
+{
+"slug": "dna",
+"fr": "ADN",
+"cat": "Sciences"
+},
+{
+"slug": "alembic",
+"fr": "Alambic",
+"cat": "Sciences"
+},
+{
+"slug": "magnet",
+"fr": "Aimant",
+"cat": "Sciences"
+},
+{
+"slug": "high-voltage",
+"fr": "Électricité",
+"cat": "Sciences"
+},
+{
+"slug": "battery",
+"fr": "Pile",
+"cat": "Sciences"
+},
+{
+"slug": "gear",
+"fr": "Engrenage",
+"cat": "Sciences"
+},
+{
+"slug": "rocket",
+"fr": "Fusée",
+"cat": "Sciences"
+},
+{
+"slug": "satellite",
+"fr": "Satellite",
+"cat": "Sciences"
+},
+{
+"slug": "ringed-planet",
+"fr": "Planète",
+"cat": "Sciences"
+},
+{
+"slug": "sun",
+"fr": "Soleil",
+"cat": "Sciences"
+},
+{
+"slug": "crescent-moon",
+"fr": "Lune",
+"cat": "Sciences"
+},
+{
+"slug": "star",
+"fr": "Étoile",
+"cat": "Sciences"
+},
+{
+"slug": "comet",
+"fr": "Comète",
+"cat": "Sciences"
+},
+{
+"slug": "volcano",
+"fr": "Volcan",
+"cat": "Sciences"
+},
+{
+"slug": "rock",
+"fr": "Roche",
+"cat": "Sciences"
+},
+{
+"slug": "droplet",
+"fr": "Goutte",
+"cat": "Sciences"
+},
+{
+"slug": "fire",
+"fr": "Feu",
+"cat": "Sciences"
+},
+{
+"slug": "snowflake",
+"fr": "Flocon",
+"cat": "Sciences"
+},
+{
+"slug": "thermometer",
+"fr": "Thermomètre",
+"cat": "Sciences"
+},
+{
+"slug": "compass",
+"fr": "Boussole",
+"cat": "Sciences"
+},
+{
+"slug": "brain",
+"fr": "Cerveau",
+"cat": "Sciences"
+},
+{
+"slug": "anatomical-heart",
+"fr": "Cœur",
+"cat": "Sciences"
+},
+{
+"slug": "bone",
+"fr": "Os",
+"cat": "Sciences"
+},
+{
+"slug": "tooth",
+"fr": "Dent",
+"cat": "Sciences"
+},
+{
+"slug": "lungs",
+"fr": "Poumons",
+"cat": "Sciences"
+},
+{
+"slug": "laptop",
+"fr": "Ordinateur",
+"cat": "Sciences"
+},
+{
+"slug": "robot",
+"fr": "Robot",
+"cat": "Sciences"
+},
+{
+"slug": "bar-chart",
+"fr": "Graphique",
+"cat": "Sciences"
+},
+{
+"slug": "chart-increasing",
+"fr": "Courbe",
+"cat": "Sciences"
+},
+{
+"slug": "seedling",
+"fr": "Pousse",
+"cat": "Nature"
+},
+{
+"slug": "herb",
+"fr": "Herbe",
+"cat": "Nature"
+},
+{
+"slug": "deciduous-tree",
+"fr": "Arbre",
+"cat": "Nature"
+},
+{
+"slug": "evergreen-tree",
+"fr": "Sapin",
+"cat": "Nature"
+},
+{
+"slug": "palm-tree",
+"fr": "Palmier",
+"cat": "Nature"
+},
+{
+"slug": "cactus",
+"fr": "Cactus",
+"cat": "Nature"
+},
+{
+"slug": "sunflower",
+"fr": "Tournesol",
+"cat": "Nature"
+},
+{
+"slug": "tulip",
+"fr": "Tulipe",
+"cat": "Nature"
+},
+{
+"slug": "cherry-blossom",
+"fr": "Fleur",
+"cat": "Nature"
+},
+{
+"slug": "maple-leaf",
+"fr": "Feuille d'érable",
+"cat": "Nature"
+},
+{
+"slug": "fallen-leaf",
+"fr": "Feuille morte",
+"cat": "Nature"
+},
+{
+"slug": "mushroom",
+"fr": "Champignon",
+"cat": "Nature"
+},
+{
+"slug": "rainbow",
+"fr": "Arc-en-ciel",
+"cat": "Nature"
+},
+{
+"slug": "cloud",
+"fr": "Nuage",
+"cat": "Nature"
+},
+{
+"slug": "cloud-with-rain",
+"fr": "Pluie",
+"cat": "Nature"
+},
+{
+"slug": "sun-behind-cloud",
+"fr": "Éclaircie",
+"cat": "Nature"
+},
+{
+"slug": "water-wave",
+"fr": "Vague",
+"cat": "Nature"
+},
+{
+"slug": "mountain",
+"fr": "Montagne",
+"cat": "Nature"
+},
+{
+"slug": "desert",
+"fr": "Désert",
+"cat": "Nature"
+},
+{
+"slug": "national-park",
+"fr": "Parc",
+"cat": "Nature"
+},
+{
+"slug": "globe-showing-americas",
+"fr": "Terre",
+"cat": "Nature"
+},
+{
+"slug": "fox",
+"fr": "Renard",
+"cat": "Animaux"
+},
+{
+"slug": "cat-face",
+"fr": "Chat",
+"cat": "Animaux"
+},
+{
+"slug": "dog-face",
+"fr": "Chien",
+"cat": "Animaux"
+},
+{
+"slug": "rabbit-face",
+"fr": "Lapin",
+"cat": "Animaux"
+},
+{
+"slug": "bear",
+"fr": "Ours",
+"cat": "Animaux"
+},
+{
+"slug": "panda",
+"fr": "Panda",
+"cat": "Animaux"
+},
+{
+"slug": "koala",
+"fr": "Koala",
+"cat": "Animaux"
+},
+{
+"slug": "lion",
+"fr": "Lion",
+"cat": "Animaux"
+},
+{
+"slug": "tiger-face",
+"fr": "Tigre",
+"cat": "Animaux"
+},
+{
+"slug": "monkey-face",
+"fr": "Singe",
+"cat": "Animaux"
+},
+{
+"slug": "elephant",
+"fr": "Éléphant",
+"cat": "Animaux"
+},
+{
+"slug": "giraffe",
+"fr": "Girafe",
+"cat": "Animaux"
+},
+{
+"slug": "zebra",
+"fr": "Zèbre",
+"cat": "Animaux"
+},
+{
+"slug": "horse-face",
+"fr": "Cheval",
+"cat": "Animaux"
+},
+{
+"slug": "cow-face",
+"fr": "Vache",
+"cat": "Animaux"
+},
+{
+"slug": "pig-face",
+"fr": "Cochon",
+"cat": "Animaux"
+},
+{
+"slug": "chicken",
+"fr": "Poule",
+"cat": "Animaux"
+},
+{
+"slug": "hatching-chick",
+"fr": "Poussin",
+"cat": "Animaux"
+},
+{
+"slug": "penguin",
+"fr": "Manchot",
+"cat": "Animaux"
+},
+{
+"slug": "owl",
+"fr": "Hibou",
+"cat": "Animaux"
+},
+{
+"slug": "frog",
+"fr": "Grenouille",
+"cat": "Animaux"
+},
+{
+"slug": "turtle",
+"fr": "Tortue",
+"cat": "Animaux"
+},
+{
+"slug": "snail",
+"fr": "Escargot",
+"cat": "Animaux"
+},
+{
+"slug": "butterfly",
+"fr": "Papillon",
+"cat": "Animaux"
+},
+{
+"slug": "honeybee",
+"fr": "Abeille",
+"cat": "Animaux"
+},
+{
+"slug": "lady-beetle",
+"fr": "Coccinelle",
+"cat": "Animaux"
+},
+{
+"slug": "ant",
+"fr": "Fourmi",
+"cat": "Animaux"
+},
+{
+"slug": "spouting-whale",
+"fr": "Baleine",
+"cat": "Animaux"
+},
+{
+"slug": "dolphin",
+"fr": "Dauphin",
+"cat": "Animaux"
+},
+{
+"slug": "tropical-fish",
+"fr": "Poisson",
+"cat": "Animaux"
+},
+{
+"slug": "octopus",
+"fr": "Pieuvre",
+"cat": "Animaux"
+},
+{
+"slug": "crab",
+"fr": "Crabe",
+"cat": "Animaux"
+},
+{
+"slug": "sauropod",
+"fr": "Dinosaure",
+"cat": "Animaux"
+},
+{
+"slug": "t-rex",
+"fr": "T-Rex",
+"cat": "Animaux"
+},
+{
+"slug": "unicorn",
+"fr": "Licorne",
+"cat": "Animaux"
+},
+{
+"slug": "dragon",
+"fr": "Dragon",
+"cat": "Animaux"
+},
+{
+"slug": "red-apple",
+"fr": "Pomme",
+"cat": "Nourriture"
+},
+{
+"slug": "banana",
+"fr": "Banane",
+"cat": "Nourriture"
+},
+{
+"slug": "strawberry",
+"fr": "Fraise",
+"cat": "Nourriture"
+},
+{
+"slug": "grapes",
+"fr": "Raisin",
+"cat": "Nourriture"
+},
+{
+"slug": "watermelon",
+"fr": "Pastèque",
+"cat": "Nourriture"
+},
+{
+"slug": "tangerine",
+"fr": "Mandarine",
+"cat": "Nourriture"
+},
+{
+"slug": "carrot",
+"fr": "Carotte",
+"cat": "Nourriture"
+},
+{
+"slug": "broccoli",
+"fr": "Brocoli",
+"cat": "Nourriture"
+},
+{
+"slug": "bread",
+"fr": "Pain",
+"cat": "Nourriture"
+},
+{
+"slug": "croissant",
+"fr": "Croissant",
+"cat": "Nourriture"
+},
+{
+"slug": "cheese-wedge",
+"fr": "Fromage",
+"cat": "Nourriture"
+},
+{
+"slug": "egg",
+"fr": "Œuf",
+"cat": "Nourriture"
+},
+{
+"slug": "glass-of-milk",
+"fr": "Lait",
+"cat": "Nourriture"
+},
+{
+"slug": "pizza",
+"fr": "Pizza",
+"cat": "Nourriture"
+},
+{
+"slug": "cookie",
+"fr": "Cookie",
+"cat": "Nourriture"
+},
+{
+"slug": "birthday-cake",
+"fr": "Gâteau",
+"cat": "Nourriture"
+},
+{
+"slug": "lollipop",
+"fr": "Sucette",
+"cat": "Nourriture"
+},
+{
+"slug": "honey-pot",
+"fr": "Miel",
+"cat": "Nourriture"
+},
+{
+"slug": "grinning-face-with-big-eyes",
+"fr": "Content",
+"cat": "Émotions"
+},
+{
+"slug": "smiling-face-with-smiling-eyes",
+"fr": "Souriant",
+"cat": "Émotions"
+},
+{
+"slug": "star-struck",
+"fr": "Waouh",
+"cat": "Émotions"
+},
+{
+"slug": "thinking-face",
+"fr": "Réfléchit",
+"cat": "Émotions"
+},
+{
+"slug": "nerd-face",
+"fr": "Studieux",
+"cat": "Émotions"
+},
+{
+"slug": "partying-face",
+"fr": "Fête",
+"cat": "Émotions"
+},
+{
+"slug": "winking-face",
+"fr": "Clin d'œil",
+"cat": "Émotions"
+},
+{
+"slug": "face-with-monocle",
+"fr": "Curieux",
+"cat": "Émotions"
+},
+{
+"slug": "sleeping-face",
+"fr": "Dort",
+"cat": "Émotions"
+},
+{
+"slug": "crying-face",
+"fr": "Triste",
+"cat": "Émotions"
+},
+{
+"slug": "hushed-face",
+"fr": "Surpris",
+"cat": "Émotions"
+},
+{
+"slug": "smiling-face-with-sunglasses",
+"fr": "Cool",
+"cat": "Émotions"
+},
+{
+"slug": "red-heart",
+"fr": "Cœur rouge",
+"cat": "Émotions"
+},
+{
+"slug": "sparkling-heart",
+"fr": "Cœur brillant",
+"cat": "Émotions"
+},
+{
+"slug": "thumbs-up",
+"fr": "Pouce levé",
+"cat": "Émotions"
+},
+{
+"slug": "clapping-hands",
+"fr": "Bravo",
+"cat": "Émotions"
+},
+{
+"slug": "raising-hands",
+"fr": "Hourra",
+"cat": "Émotions"
+},
+{
+"slug": "waving-hand",
+"fr": "Coucou",
+"cat": "Émotions"
+},
+{
+"slug": "flexed-biceps",
+"fr": "Force",
+"cat": "Émotions"
+},
+{
+"slug": "party-popper",
+"fr": "Confettis",
+"cat": "Émotions"
+},
+{
+"slug": "sparkles",
+"fr": "Étincelles",
+"cat": "Émotions"
+},
+{
+"slug": "glowing-star",
+"fr": "Étoile brillante",
+"cat": "Émotions"
+},
+{
+"slug": "check-mark-button",
+"fr": "Validé",
+"cat": "Symboles"
+},
+{
+"slug": "check-mark",
+"fr": "Coche",
+"cat": "Symboles"
+},
+{
+"slug": "cross-mark",
+"fr": "Faux",
+"cat": "Symboles"
+},
+{
+"slug": "red-question-mark",
+"fr": "Question",
+"cat": "Symboles"
+},
+{
+"slug": "red-exclamation-mark",
+"fr": "Attention",
+"cat": "Symboles"
+},
+{
+"slug": "warning",
+"fr": "Danger",
+"cat": "Symboles"
+},
+{
+"slug": "no-entry",
+"fr": "Interdit",
+"cat": "Symboles"
+},
+{
+"slug": "prohibited",
+"fr": "Interdit (rond)",
+"cat": "Symboles"
+},
+{
+"slug": "right-arrow",
+"fr": "Flèche droite",
+"cat": "Symboles"
+},
+{
+"slug": "left-arrow",
+"fr": "Flèche gauche",
+"cat": "Symboles"
+},
+{
+"slug": "up-arrow",
+"fr": "Flèche haut",
+"cat": "Symboles"
+},
+{
+"slug": "down-arrow",
+"fr": "Flèche bas",
+"cat": "Symboles"
+},
+{
+"slug": "plus",
+"fr": "Plus",
+"cat": "Symboles"
+},
+{
+"slug": "minus",
+"fr": "Moins",
+"cat": "Symboles"
+},
+{
+"slug": "multiply",
+"fr": "Multiplier",
+"cat": "Symboles"
+},
+{
+"slug": "divide",
+"fr": "Diviser",
+"cat": "Symboles"
+},
+{
+"slug": "heavy-equals-sign",
+"fr": "Égal",
+"cat": "Symboles"
+},
+{
+"slug": "hundred-points",
+"fr": "100",
+"cat": "Symboles"
+},
+{
+"slug": "new-button",
+"fr": "Nouveau",
+"cat": "Symboles"
+},
+{
+"slug": "red-circle",
+"fr": "Rond rouge",
+"cat": "Symboles"
+},
+{
+"slug": "green-circle",
+"fr": "Rond vert",
+"cat": "Symboles"
+},
+{
+"slug": "blue-circle",
+"fr": "Rond bleu",
+"cat": "Symboles"
+},
+{
+"slug": "yellow-circle",
+"fr": "Rond jaune",
+"cat": "Symboles"
+},
+{
+"slug": "orange-square",
+"fr": "Carré orange",
+"cat": "Symboles"
+},
+{
+"slug": "purple-square",
+"fr": "Carré violet",
+"cat": "Symboles"
+},
+{
+"slug": "triangular-flag",
+"fr": "Drapeau",
+"cat": "Symboles"
+},
+{
+"slug": "chequered-flag",
+"fr": "Arrivée",
+"cat": "Symboles"
+},
+{
+"slug": "key",
+"fr": "Clé",
+"cat": "Symboles"
+},
+{
+"slug": "locked",
+"fr": "Cadenas",
+"cat": "Symboles"
+},
+{
+"slug": "gem-stone",
+"fr": "Diamant",
+"cat": "Symboles"
+},
+{
+"slug": "crown",
+"fr": "Couronne",
+"cat": "Symboles"
+},
+{
+"slug": "house",
+"fr": "Maison",
+"cat": "Monde"
+},
+{
+"slug": "classical-building",
+"fr": "Monument",
+"cat": "Monde"
+},
+{
+"slug": "castle",
+"fr": "Château",
+"cat": "Monde"
+},
+{
+"slug": "church",
+"fr": "Église",
+"cat": "Monde"
+},
+{
+"slug": "statue-of-liberty",
+"fr": "Statue",
+"cat": "Monde"
+},
+{
+"slug": "tokyo-tower",
+"fr": "Tour",
+"cat": "Monde"
+},
+{
+"slug": "bicycle",
+"fr": "Vélo",
+"cat": "Monde"
+},
+{
+"slug": "automobile",
+"fr": "Voiture",
+"cat": "Monde"
+},
+{
+"slug": "bus",
+"fr": "Bus",
+"cat": "Monde"
+},
+{
+"slug": "locomotive",
+"fr": "Train",
+"cat": "Monde"
+},
+{
+"slug": "airplane",
+"fr": "Avion",
+"cat": "Monde"
+},
+{
+"slug": "sailboat",
+"fr": "Voilier",
+"cat": "Monde"
+},
+{
+"slug": "soccer-ball",
+"fr": "Football",
+"cat": "Monde"
+},
+{
+"slug": "basketball",
+"fr": "Basket",
+"cat": "Monde"
+},
+{
+"slug": "tennis",
+"fr": "Tennis",
+"cat": "Monde"
+},
+{
+"slug": "musical-note",
+"fr": "Note",
+"cat": "Monde"
+},
+{
+"slug": "guitar",
+"fr": "Guitare",
+"cat": "Monde"
+},
+{
+"slug": "violin",
+"fr": "Violon",
+"cat": "Monde"
+},
+{
+"slug": "drum",
+"fr": "Tambour",
+"cat": "Monde"
+},
+{
+"slug": "video-game",
+"fr": "Jeu vidéo",
+"cat": "Monde"
+},
+{
+"slug": "teddy-bear",
+"fr": "Nounours",
+"cat": "Monde"
+},
+{
+"slug": "balloon",
+"fr": "Ballon",
+"cat": "Monde"
+},
+{
+"slug": "wrapped-gift",
+"fr": "Cadeau",
+"cat": "Monde"
+},
+{
+"slug": "crystal-ball",
+"fr": "Boule de cristal",
+"cat": "Monde"
+},
+{
+"slug": "crown",
+"fr": "Couronne",
+"cat": "Monde"
+},
+{
+"slug": "money-bag",
+"fr": "Sac d'argent",
+"cat": "Monde"
+},
+{
+"slug": "coin",
+"fr": "Pièce",
+"cat": "Monde"
+}
+]

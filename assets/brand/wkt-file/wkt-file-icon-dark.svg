@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <filter id="pageShadow" x="-15%" y="-10%" width="130%" height="128%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#04020A" flood-opacity="0.45"/>
+    </filter>
+    <filter id="ribbonShadow" x="-10%" y="-15%" width="120%" height="142%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#04020A" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+
+  <!-- Main flat obsidian dark document body (zero gradients) -->
+  <path
+    d="M232,64 H636 L864,292 V888 C864,927.76 831.76,960 792,960 H232 C192.24,960 160,927.76 160,888 V136 C160,96.24 192.24,64 232,64 Z"
+    fill="#15131F"
+    stroke="#322D45"
+    stroke-width="6"
+    filter="url(#pageShadow)"
+  />
+
+  <!-- Top-left flat Workyt bookmark tab -->
+  <path
+    d="M240,67 H344 V90 C344,97.73 337.73,104 330,104 H254 C246.27,104 240,97.73 240,90 Z"
+    fill="#F5610C"
+  />
+
+  <!-- Folded top-right dog-ear corner (flat solid tone) -->
+  <path
+    d="M636,64 V224 C636,261.56 666.44,292 704,292 H864 L636,64 Z"
+    fill="#272338"
+    stroke="#322D45"
+    stroke-width="5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Official Workyt origami bird emblem — 100% flat official brand colors -->
+  <g transform="translate(316, 152) scale(1.94)">
+    <path fill="#E32C0C" d="m34.13,76.62c1.12-.64,1.34-.13,1.66.96,3.1,10.25,9.03,18.82,16.49,26.27,6.55,6.54,14.2,11.73,22.35,16.17,18,9.8,37.31,15.67,57.31,19.64,9.96,1.98,20,3.41,30.07,4.63,1.29.16,2.61,0,3.92-.03.76.1,1.53.2,2.39.31-.13.33-.16.64-.33.76-12.79,9.03-26.21,16.72-42.02,19.07-19.57,2.91-37.88-1.05-54.98-10.69-14.81-8.36-26.51-19.87-33.89-35.38-6.17-12.96-7.38-26.42-3.58-40.29.14-.49.4-.95.6-1.43Z"/>
+    <path fill="#F5610C" d="m34.13,76.62c2.65-9.87,8.34-17.99,14.83-25.62,3.8-4.47,8.12-8.43,12.63-12.18,5.8-4.82,10.3-10.66,13.64-17.41.35-.7.7-1.39,1.03-2.04,1.14-.12,1.43.76,1.81,1.37,6.92,11.08,10.68,23.12,10.68,36.21,0,3.48-.45,6.97-1.23,10.4-.88,3.9-.83,3.87,2.7,5.42,5.37,2.35,10.6,4.95,15.37,8.42,5.17,3.77,8.89,8.63,11.2,14.54,3.91,10.01,8.9,19.36,15.98,27.51,8.96,10.31,20.02,17.28,33.14,21.02-1.31.02-2.63.18-3.92.03-10.07-1.23-20.11-2.65-30.07-4.63-19.99-3.98-39.31-9.85-57.31-19.64-8.15-4.44-15.8-9.62-22.35-16.17-7.46-7.45-13.39-16.02-16.49-26.27-.33-1.09-.55-1.6-1.66-.96Z"/>
+  </g>
+
+  <!-- Minimalist revision-sheet note lines -->
+  <g>
+    <circle cx="272" cy="524" r="13" fill="#F5610C"/>
+    <rect x="306" y="512" width="446" height="24" rx="12" fill="#2E2942"/>
+    <circle cx="272" cy="576" r="13" fill="#E32C0C"/>
+    <rect x="306" y="564" width="336" height="24" rx="12" fill="#262238"/>
+  </g>
+
+  <!-- Overlapping signature flat WKT file-type ribbon -->
+  <rect x="108" y="646" width="808" height="218" rx="52" fill="#F5560C" filter="url(#ribbonShadow)"/>
+
+  <!-- Crisp pure-vector WKT extension typography -->
+  <g transform="translate(10, -9)" fill="#FFFFFF">
+    <path d="M264,706 H291 L314,790 L340,706 H364 L390,790 L413,706 H440 L404,822 H378 L352,744 L326,822 H300 Z"/>
+    <path d="M482,706 H507 V754 L560,706 H593 L537,758 L596,822 H562 L519,773 L507,784 V822 H482 Z"/>
+    <path d="M622,706 H740 V730 H694 V822 H668 V730 H622 Z"/>
+  </g>
+</svg>
