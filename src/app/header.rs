@@ -755,6 +755,7 @@ mod tests {
             demo_blocks: Vec::new(),
             demo_graph: None,
             demo_place: None,
+            demo_zoom: None,
             demo_export: None,
             hub: Default::default(),
             ctx: ctx.clone(),

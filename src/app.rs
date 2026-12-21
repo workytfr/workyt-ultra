@@ -76,6 +76,8 @@ pub struct App {
     /// Démo : aperçu du graphique d'une formule (et insertion avec « graphinsert »).
     demo_graph: Option<(String, bool)>,
     demo_place: Option<String>,
+    /// Démo : zoom de la page, centré sur l'élément sélectionné (« zoom=0.9 »).
+    demo_zoom: Option<f32>,
     /// Démo : export automatique (PNG ou PDF selon l'extension), puis fermeture.
     demo_export: Option<(PathBuf, bool)>,
     /// Cours, fiches et forum de Workyt.
@@ -144,6 +146,7 @@ impl App {
             demo_blocks: Vec::new(),
             demo_graph: None,
             demo_place: None,
+            demo_zoom: None,
             demo_export: None,
             hub: Default::default(),
             ctx: ctx.clone(),
@@ -379,6 +382,12 @@ impl App {
                         d.insert_temp(egui::Id::new("graphique-donnees-fenetre"), true)
                     });
                 }
+            }
+            app.demo_zoom = parts
+                .iter()
+                .find_map(|p| p.strip_prefix("zoom=")?.parse::<f32>().ok());
+            if parts.contains(&"leitner") {
+                crate::ui::leitner::ouvrir(&mut app.leitner, &app.ed.doc);
             }
             if let Some(tab) = parts.iter().find_map(|p| p.strip_prefix("tab=")) {
                 app.side.tab = match tab {
@@ -2084,6 +2093,24 @@ impl eframe::App for App {
             // La fermeture passe par la question « Enregistrer ? » si la fiche a changé.
             self.maj.relancer = true;
             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+        }
+        if let Some(z) = self.demo_zoom {
+            let c = self.ed.canvas_rect;
+            if !self.home && c.is_positive() && !self.ed.fit_pending && now > 1.0 {
+                self.ed.zoom = z;
+                let cible = self
+                    .ed
+                    .sel
+                    .first()
+                    .and_then(|id| self.ed.doc.get(*id))
+                    .map(|e| egui::vec2(e.x + e.w * 0.5, e.y + e.h * 0.5) * z)
+                    .unwrap_or(egui::vec2(self.ed.doc.width * z * 0.5, c.height() * 0.5 - 24.0));
+                let p = self.ed.page_view(0).origin + cible;
+                self.ed.scroll += p - c.center();
+                self.ed.scroll = self.ed.scroll.max(egui::Vec2::ZERO);
+                self.demo_zoom = None;
+                ctx.request_repaint();
+            }
         }
         self.toasts_ui(&ctx, now);
         if let Some((path, sent)) = self.shot.as_mut() {

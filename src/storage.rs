@@ -7,6 +7,12 @@ use std::path::{Path, PathBuf};
 pub const EXT: &str = "wkt";
 
 pub fn data_dir() -> PathBuf {
+    // Dossier de données à part, pour les captures et les essais (« WORKYT_ULTRA_DONNEES »).
+    if let Some(d) = std::env::var_os("WORKYT_ULTRA_DONNEES") {
+        let dir = PathBuf::from(d);
+        let _ = fs::create_dir_all(&dir);
+        return dir;
+    }
     let dir = directories::ProjectDirs::from("fr", "Workyt", "Workyt Ultra")
         .map(|d| d.data_dir().to_path_buf())
         .unwrap_or_else(|| std::env::temp_dir().join("workyt-ultra"));

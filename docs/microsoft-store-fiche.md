@@ -159,7 +159,7 @@ Gratuit.
 - **Ce que le Store indexe :** le nom, la description courte, la description, les fonctionnalités et les termes de recherche. Les mots les plus cherchés sont placés au début de chaque champ.
 - **Termes de recherche :** n'y remets pas « Workyt Ultra », le nom est déjà indexé. N'y mets pas de noms d'autres applications ou marques : c'est interdit par les règles du Store et peut faire refuser la soumission.
 - **Pas de mots en double :** un mot déjà présent dans un terme ne rapporte rien de plus dans un autre.
-- **Captures d'écran :** la première décide souvent du téléchargement. Mets une fiche terminée, puis un circuit, un graphique, une carte, les cartes mémoire et Workyt dans l'app. Écris une légende courte sur chaque capture, par exemple « Une leçon devient une fiche en un clic ».
+- **Captures d'écran :** elles sont prêtes dans [docs/store](store/README.md), avec l'ordre conseillé et une légende pour chacune. La première décide souvent du téléchargement.
 - **Avis :** les notes comptent dans le classement. Pense à demander un avis à la communauté Workyt après une révision réussie.
 - **Lien depuis workyt.fr :** un bouton « Disponible sur le Microsoft Store » sur le site amène des visiteurs déjà intéressés.
 

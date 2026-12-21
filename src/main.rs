@@ -55,6 +55,17 @@ fn main() -> eframe::Result {
         .with_maximized(true)
         .with_min_inner_size([960.0, 600.0])
         .with_drag_and_drop(true);
+    // Démo : taille exacte de la fenêtre pour les captures (« taille=1920x1080 »).
+    if let Some((w, h)) = std::env::var("WORKYT_ULTRA_DEMO").ok().and_then(|d| {
+        let t = d.split(',').find_map(|p| p.strip_prefix("taille="))?.to_string();
+        let (w, h) = t.split_once('x')?;
+        Some((w.parse::<f32>().ok()?, h.parse::<f32>().ok()?))
+    }) {
+        viewport = viewport
+            .with_maximized(false)
+            .with_inner_size([w, h])
+            .with_resizable(false);
+    }
     if let Some(icon) = icon {
         viewport = viewport.with_icon(std::sync::Arc::new(icon));
     }
