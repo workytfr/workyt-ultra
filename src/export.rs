@@ -66,6 +66,22 @@ fn path_d(pts: &[Pos2], ox: f32, oy: f32) -> String {
 
 /// Construit le SVG d'une page (sur le fil de l'interface : il faut les polices d'egui).
 pub fn page_svg(painter: &Painter, doc: &Document, page: &Page, holes: bool) -> String {
+    page_svg_with(painter, doc, page, holes, false)
+}
+
+/// SVG d'une page pour la lecture sur Workyt (voir `web.rs`). Le dessin est le même qu'à
+/// l'export ; s'y ajoutent des repères que le site rend interactifs :
+/// - `data-wk-id` sur chaque élément ;
+/// - `.wk-cache` : le cache « ? » d'un élément à révéler (ou d'un cache posé à la main) ;
+/// - `.wk-trou` : un passage surligné d'un bloc « à trous », avec son `.wk-trou-cache` ;
+/// - `.wk-carte` / `.wk-lieu` : les régions, zones, flèches et lieux nommés d'une carte ;
+/// - `.wk-nom` : les noms écrits sur une carte (masqués pendant le jeu de la carte).
+/// Les images restent dans `images` du .wkt : `href="wkimg:<clé>"` les désigne.
+pub fn page_svg_web(painter: &Painter, doc: &Document, page: &Page) -> String {
+    page_svg_with(painter, doc, page, false, true)
+}
+
+fn page_svg_with(painter: &Painter, doc: &Document, page: &Page, holes: bool, web: bool) -> String {
     let (w, h) = (doc.width, doc.height);
     let mut s = String::with_capacity(16 * 1024);
     let _ = write!(
@@ -80,7 +96,33 @@ pub fn page_svg(painter: &Painter, doc: &Document, page: &Page, holes: bool) -> 
     paper_svg(&mut s, page.paper, w, h);
     for e in &page.elements {
         if !e.mask && (!holes || !e.quiz || e.hides_highlights()) {
-            element_svg(&mut s, painter, doc, e, holes);
+            element_svg(&mut s, painter, doc, e, holes, web);
+        }
+    }
+    if web {
+        for e in page
+            .elements
+            .iter()
+            .filter(|e| e.quiz && !e.hides_highlights())
+        {
+            let b = if e.mask {
+                e.bounds()
+            } else {
+                e.bounds().expand(4.0)
+            };
+            let radius = if e.mask { 0 } else { 10 };
+            let q = (b.height().min(b.width()) * 0.45).clamp(12.0, 44.0);
+            let _ = write!(
+                s,
+                r##"<g class="wk-cache" data-wk-for="{}"><rect x="{:.1}" y="{:.1}" width="{:.1}" height="{:.1}" rx="{radius}"/><text x="{:.1}" y="{:.1}" font-size="{q:.1}" text-anchor="middle">?</text></g>"##,
+                e.id,
+                b.min.x,
+                b.min.y,
+                b.width(),
+                b.height(),
+                b.center().x,
+                b.center().y + q * 0.35
+            );
         }
     }
     if holes {
@@ -175,9 +217,44 @@ fn paper_svg(s: &mut String, paper: Paper, w: f32, h: f32) {
     }
 }
 
-fn element_svg(s: &mut String, painter: &Painter, doc: &Document, e: &Element, holes: bool) {
+fn element_svg(
+    s: &mut String,
+    painter: &Painter,
+    doc: &Document,
+    e: &Element,
+    holes: bool,
+    web: bool,
+) {
     let c = e.center();
     let _ = write!(s, r#"<g opacity="{:.3}""#, e.opacity.clamp(0.0, 1.0));
+    if web {
+        // Type et cadre de l'élément : le site s'en sert pour l'ouvrir en grand.
+        let kind = match &e.kind {
+            Kind::Text(_) => "texte",
+            Kind::Shape(_) => "forme",
+            Kind::Line(_) => "trait",
+            Kind::Art(_) => "dessin",
+            Kind::Image(_) => "image",
+            Kind::Math(_) => "formule",
+            Kind::Map(_) => "carte",
+            Kind::Ink(_) => "stylet",
+            Kind::Circuit(_) => "circuit",
+            Kind::Code(_) => "code",
+            Kind::Frise(_) => "frise",
+            Kind::Geometry(_) => "geometrie",
+            Kind::Science(_) => "science",
+        };
+        let b = e.bounds();
+        let _ = write!(
+            s,
+            r#" data-wk-id="{}" data-wk-kind="{kind}" data-wk-box="{:.1} {:.1} {:.1} {:.1}""#,
+            e.id,
+            b.min.x,
+            b.min.y,
+            b.width(),
+            b.height()
+        );
+    }
     if e.rotation != 0.0 && !e.is_line() {
         let _ = write!(
             s,
@@ -316,7 +393,17 @@ fn element_svg(s: &mut String, painter: &Painter, doc: &Document, e: &Element, h
             }
         }
         Kind::Image(img) => {
-            if let Some(data) = doc.images.get(&img.image) {
+            if web && doc.images.contains_key(&img.image) {
+                let _ = write!(
+                    s,
+                    r#"<image x="{:.2}" y="{:.2}" width="{:.2}" height="{:.2}" preserveAspectRatio="none" xlink:href="wkimg:{}"/>"#,
+                    e.x,
+                    e.y,
+                    e.w,
+                    e.h,
+                    esc(&img.image)
+                );
+            } else if let Some(data) = doc.images.get(&img.image) {
                 let _ = write!(
                     s,
                     r#"<image x="{:.2}" y="{:.2}" width="{:.2}" height="{:.2}" preserveAspectRatio="none" xlink:href="data:{};base64,{}"/>"#,
@@ -337,6 +424,9 @@ fn element_svg(s: &mut String, painter: &Painter, doc: &Document, e: &Element, h
                 e.x, e.y, e.w, e.h, e.w, e.h
             );
             crate::carte::body(s, m, e.w, e.h, e.id);
+            if web {
+                crate::carte::hits(s, m, e.w, e.h);
+            }
             s.push_str("</svg>");
         }
         Kind::Geometry(g) => {
@@ -384,7 +474,14 @@ fn element_svg(s: &mut String, painter: &Painter, doc: &Document, e: &Element, h
             crate::frise::body(s, f, e.w, e.h, e.id, &doc.images);
             s.push_str("</svg>");
         }
-        Kind::Text(t) => text_svg(s, painter, e, t, holes && e.hides_highlights()),
+        Kind::Text(t) => text_svg(
+            s,
+            painter,
+            e,
+            t,
+            holes && e.hides_highlights(),
+            web && e.hides_highlights(),
+        ),
         Kind::Math(m) => {
             let (b, origin, k) = crate::math::layout::fit(painter, m, e);
             crate::math::layout::svg(s, &b, origin, k, &color(m.color));
@@ -399,6 +496,7 @@ fn text_svg(
     e: &Element,
     t: &crate::model::TextProps,
     cloze: bool,
+    trous: bool,
 ) {
     let k = t.decor_scale;
     let border = 1.5 * k;
@@ -454,6 +552,7 @@ fn text_svg(
             text::LABEL_SIZE * k,
             k,
             false,
+            false,
         );
     }
     let lay = text::layout(painter, t, e.w, 1.0, Mode::Display);
@@ -473,6 +572,7 @@ fn text_svg(
         t.size,
         k,
         cloze,
+        trous,
     );
 }
 
@@ -490,6 +590,7 @@ fn glyphs_svg(
     size: f32,
     decor_scale: f32,
     cloze: bool,
+    trous: bool,
 ) {
     let job_text = &galley.job.text;
     let char_bytes: Vec<usize> = job_text.char_indices().map(|(b, _)| b).collect();
@@ -550,6 +651,11 @@ fn glyphs_svg(
                 );
                 continue;
             }
+            // Lecture web d'un bloc à trous : le passage et son cache vont ensemble.
+            let trou = style.highlight && trous;
+            if trou {
+                s.push_str(r#"<g class="wk-trou">"#);
+            }
             if style.highlight {
                 let top = origin.y + row.pos.y;
                 let _ = write!(
@@ -560,8 +666,21 @@ fn glyphs_svg(
                     color(mark)
                 );
             }
+            let close_trou = |s: &mut String| {
+                if trou {
+                    let top = origin.y + row.pos.y;
+                    let _ = write!(
+                        s,
+                        r#"<rect class="wk-trou-cache" x="{:.2}" y="{top:.2}" width="{:.2}" height="{:.2}" rx="3"/></g>"#,
+                        x0 - 1.0,
+                        x1 - x0 + 2.0,
+                        row.row.size.y
+                    );
+                }
+            };
             let content: String = glyphs.iter().map(|g| g.chr).collect();
             if content.trim().is_empty() && !style.underline {
+                close_trou(s);
                 continue;
             }
             let weight = if bold && fonts::has_bold(font) {
@@ -605,6 +724,7 @@ fn glyphs_svg(
                     color(col)
                 );
             }
+            close_trou(s);
         }
     }
 }

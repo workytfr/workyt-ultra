@@ -1546,6 +1546,92 @@ pub fn svg(m: &MapProps, w: f32, h: f32, uid: u64) -> String {
     s
 }
 
+/// Couche invisible posée sur la carte pour la lecture sur Workyt : chaque région,
+/// zone, flèche et lieu nommé devient une forme cliquable qui porte son nom.
+/// Même cadrage et même projection que `body`, pour tomber pile sur le dessin.
+pub fn hits(s: &mut String, m: &MapProps, w: f32, h: f32) {
+    let k = (w / 600.0).max(h / 900.0).max(0.001);
+    let (w, h) = (w / k, h / k);
+    let pr = Proj::new(m.view(), w, h);
+    let a = pr.inv(0.0, h);
+    let b = pr.inv(w, 0.0);
+    let shown = [a[0] - 1.0, a[1] - 1.0, b[0] + 1.0, b[1] + 1.0];
+    let fills: HashMap<&str, &AreaFill> = m.fills.iter().map(|f| (f.code.as_str(), f)).collect();
+    let france = m.fond.france();
+    let epoque = if france.is_none() {
+        m.epoque.as_deref().and_then(epoque_layer)
+    } else {
+        None
+    };
+    let areas: Vec<&Area> = match (france, epoque) {
+        (Some(fr), _) => fr.areas.iter().collect(),
+        (None, Some(ep)) => ep
+            .areas
+            .iter()
+            .filter(|a| visible(a.bbox, shown) && !is_culture(&a.name))
+            .collect(),
+        (None, None) => layer(L::Monde)
+            .areas
+            .iter()
+            .filter(|a| visible(a.bbox, shown))
+            .collect(),
+    };
+    let _ = write!(s, r#"<g class="wk-carte" transform="scale({k})">"#);
+    for a in areas {
+        let d = path(&a.rings, &pr, shown, true);
+        if d.is_empty() || a.name.trim().is_empty() {
+            continue;
+        }
+        let fill = fills.get(a.code.as_str());
+        let name = fill
+            .map(|f| f.label.trim())
+            .filter(|l| !l.is_empty())
+            .unwrap_or(&a.name);
+        let marked = if fill.is_some() { r#" data-wk-marque="1""# } else { "" };
+        let _ = write!(
+            s,
+            r#"<path class="wk-lieu" data-wk-type="region" data-wk-nom="{}"{marked} d="{d}" fill="transparent" fill-rule="evenodd"/>"#,
+            esc(name)
+        );
+    }
+    for z in m.zones.iter().filter(|z| !z.name.trim().is_empty() && z.pts.len() >= 2) {
+        if z.arrow {
+            let pts: Vec<[f32; 2]> = z.pts.iter().map(|p| pr.fwd(p[0], p[1])).collect();
+            let line = arrow_path(&pts, z.route);
+            let mut d = String::new();
+            for (i, [x, y]) in line.iter().enumerate() {
+                let _ = write!(d, "{}{x:.1} {y:.1}", if i == 0 { "M" } else { "L" });
+            }
+            let _ = write!(
+                s,
+                r#"<path class="wk-lieu" data-wk-type="fleche" data-wk-nom="{}" data-wk-marque="1" d="{d}" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>"#,
+                esc(&z.name)
+            );
+        } else {
+            let d = path(&[z.pts.clone()], &pr, shown, z.pts.len() > 2);
+            let _ = write!(
+                s,
+                r#"<path class="wk-lieu" data-wk-type="zone" data-wk-nom="{}" data-wk-marque="1" d="{d}" fill="transparent" stroke="transparent" stroke-width="8"/>"#,
+                esc(&z.name)
+            );
+        }
+    }
+    for (p, c) in m.pins.iter().zip(marker_positions(m, &pr, w, h)) {
+        if p.name.trim().is_empty() {
+            continue;
+        }
+        let r = if p.symbol == Symbol::Point { 9.0 } else { 13.0 };
+        let _ = write!(
+            s,
+            r#"<circle class="wk-lieu" data-wk-type="lieu" data-wk-nom="{}" data-wk-marque="1" cx="{:.1}" cy="{:.1}" r="{r}" fill="transparent"/>"#,
+            esc(&p.name),
+            c[0],
+            c[1]
+        );
+    }
+    s.push_str("</g>");
+}
+
 pub fn body(s: &mut String, m: &MapProps, w: f32, h: f32, uid: u64) {
     // Conserver le rapport du cadre pour que la projection des clics reste identique.
     // Les légendes, les symboles et les flèches suivent la même échelle que le fond.
@@ -1840,7 +1926,7 @@ pub fn body(s: &mut String, m: &MapProps, w: f32, h: f32, uid: u64) {
                 }
                 let _ = write!(
                     s,
-                    r##"<text x="{:.1}" y="{:.1}" font-family="Montserrat" font-size="{fs}" fill="#635E5A" text-anchor="middle" {halo}>{}</text>"##,
+                    r##"<text class="wk-nom" x="{:.1}" y="{:.1}" font-family="Montserrat" font-size="{fs}" fill="#635E5A" text-anchor="middle" {halo}>{}</text>"##,
                     c[0],
                     c[1] + fs * 0.35,
                     esc(&a.name)
@@ -1869,7 +1955,7 @@ pub fn body(s: &mut String, m: &MapProps, w: f32, h: f32, uid: u64) {
         };
         let _ = write!(
             s,
-            r##"<text x="{:.1}" y="{:.1}" font-family="Funnel Display" font-size="15" fill="{}" text-anchor="middle" {halo}>{}</text>"##,
+            r##"<text class="wk-nom" x="{:.1}" y="{:.1}" font-family="Funnel Display" font-size="15" fill="{}" text-anchor="middle" {halo}>{}</text>"##,
             c[0],
             c[1],
             hex(darker(z.color)),
@@ -1950,7 +2036,7 @@ pub fn body(s: &mut String, m: &MapProps, w: f32, h: f32, uid: u64) {
         let anchor = if right { "start" } else { "end" };
         let _ = write!(
             s,
-            r##"<text x="{:.1}" y="{:.1}" font-family="Montserrat" font-weight="700" font-size="12" fill="#1A1512" text-anchor="{anchor}" {halo}>{}</text>"##,
+            r##"<text class="wk-nom" x="{:.1}" y="{:.1}" font-family="Montserrat" font-weight="700" font-size="12" fill="#1A1512" text-anchor="{anchor}" {halo}>{}</text>"##,
             c[0] + dx,
             c[1] + dy + 4.0,
             esc(&p.name)
