@@ -43,6 +43,7 @@ mod templates;
 mod text;
 mod theme;
 mod ui;
+mod web;
 mod wkt;
 mod workyt;
 

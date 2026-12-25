@@ -641,7 +641,14 @@ impl App {
             path.set_extension(storage::EXT);
         }
         self.ed.doc.gc_images();
-        match storage::write_atomic(&path, self.ed.doc.to_json().as_bytes()) {
+        // Le .wkt emporte l'aperçu de ses pages pour être lu tel quel sur Workyt.
+        let painter = egui::Painter::new(
+            self.ctx.clone(),
+            egui::LayerId::background(),
+            egui::Rect::EVERYTHING,
+        );
+        let json = crate::web::to_json(&painter, &self.ed.doc);
+        match storage::write_atomic(&path, json.as_bytes()) {
             Ok(()) => {
                 self.ed.path = Some(path.clone());
                 self.ed.dirty = false;
@@ -2044,7 +2051,19 @@ impl eframe::App for App {
             }
         }
         if let Some((path, started)) = self.demo_export.clone() {
-            if !started && !self.demo_formulas && ui.input(|i| i.time) > 1.0 {
+            if !started
+                && !self.demo_formulas
+                && ui.input(|i| i.time) > 1.0
+                && path.extension().is_some_and(|e| e == storage::EXT)
+            {
+                // Démo : le .wkt tel que l'enregistrement l'écrit, aperçu web compris.
+                let json = crate::web::to_json(ui.painter(), &self.ed.doc);
+                *self.export.lock().unwrap() = match storage::write_atomic(&path, json.as_bytes()) {
+                    Ok(()) => Status::Done(path.to_string_lossy().to_string()),
+                    Err(e) => Status::Failed(e),
+                };
+                self.demo_export = Some((path, true));
+            } else if !started && !self.demo_formulas && ui.input(|i| i.time) > 1.0 {
                 let format = if path.extension().is_some_and(|e| e == "png") {
                     Format::Png
                 } else if path.to_string_lossy().ends_with("-trous.pdf") {
