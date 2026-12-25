@@ -1,6 +1,6 @@
 [package]
 name = "workyt-ultra"
-version = "0.1.1"
+version = "0.1.3"
 edition = "2021"
 description = "Workyt Ultra — l'atelier de fiches de révision, 100 % Rust"
 authors = ["Workyt"]

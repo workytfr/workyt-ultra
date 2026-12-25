@@ -3549,6 +3549,23 @@ pub fn panneau(ui: &mut egui::Ui, p: &mut Props) -> bool {
                 )
                 .changed();
             }
+            // Passerelle : les points du nuage deviennent des points de la géométrie.
+            let pts: Vec<[f64; 2]> = points(p)
+                .into_iter()
+                .filter(|q| q.1.is_finite() && q.2.is_finite())
+                .map(|(_, x, y)| [x, y])
+                .collect();
+            if !pts.is_empty()
+                && crate::ui::widgets::icon_btn(
+                    ui,
+                    egui_phosphor::regular::POLYGON,
+                    "Ouvrir les points dans la géométrie",
+                    false,
+                )
+                .clicked()
+            {
+                crate::ui::construction::request_points(ui.ctx(), pts);
+            }
         }
         _ => {}
     }

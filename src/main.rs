@@ -34,6 +34,7 @@ mod notes;
 mod pdf;
 mod plot;
 mod render;
+mod repere;
 mod rich;
 mod sciences;
 mod sources;

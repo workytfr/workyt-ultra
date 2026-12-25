@@ -210,7 +210,10 @@ impl App {
             }
             if let Some(studio) = parts.iter().find_map(|p| p.strip_prefix("studio=")) {
                 app.load_doc(crate::model::Document::new("Géométrie", 794., 1123.), None);
-                app.side.studio = Some(crate::ui::construction::Studio::demo(studio == "plume"));
+                app.side.studio = Some(match studio {
+                    "courbe" => crate::ui::construction::Studio::demo_curve(),
+                    s => crate::ui::construction::Studio::demo(s == "plume"),
+                });
             }
             if parts.contains(&"toflow") {
                 crate::docflow::to_flow(&mut app.ed.doc);

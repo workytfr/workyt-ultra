@@ -52,6 +52,7 @@ pub fn schema() -> String {
 {"type":"circuit","nom":"serie"} (modèles locaux serie, derivation, del, court-circuit, interrupteur, moteur, mesures, fusible)
 {"type":"formule","latex":"x^2"} (LaTeX court sans délimiteurs)
 {"type":"repere","fonction":"x^2","points":[[0,0],[1,1]],"segments":[[0,1]]} (champs facultatifs, indices dès zéro, x entre -9 et 9, y entre -5 et 5)
+Figure de géométrie : {"type":"repere","points":[[0,0],[4,0],[1,3]],"constructions":[{"objet":"polygone","de":[0,1,2]},{"objet":"mediatrice","de":[0,1]}]} (les indices désignent les points, puis chaque construction dans l'ordre : la première construction a l'indice du nombre de points. Objets : segment, droite, demi-droite, cercle [centre, point], milieu, mediatrice, perpendiculaire [point, droite], parallele [point, droite], bissectrice [point, sommet, point], intersection [objet, objet], polygone (3 à 12 sommets), angle [point, sommet, point], longueur [point, point], aire [polygone ou cercle], symetrie-axiale [objet, droite], symetrie-centrale [objet, point], translation [objet, origine, extrémité]. 48 constructions au plus)
 {"type":"frise","titre":"...","jalons":[[1914,"Début"],[1918,"Armistice"]]} (2 à 10 dates, titres brefs)
 {"type":"tableau","lignes":[["A","B"],["x","y"]]} (2 à 5 colonnes, 2 à 10 lignes, en-tête inclus, cellules courtes)
 {"type":"carte_mentale","centre":"...","branches":["a","b","c","d"]} (exactement 4 branches, chaque texte 20 caractères maximum)
@@ -78,6 +79,13 @@ pub struct Plan {
     #[serde(default)]
     papier: Option<String>,
     actions: Vec<Action>,
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Construction {
+    objet: String,
+    de: Vec<usize>,
 }
 
 #[derive(Deserialize)]
@@ -141,6 +149,8 @@ enum Action {
         points: Vec<[f32; 2]>,
         #[serde(default)]
         segments: Vec<[usize; 2]>,
+        #[serde(default)]
+        constructions: Vec<Construction>,
     },
     Frise {
         titre: String,
@@ -558,11 +568,13 @@ impl Layout<'_> {
                 fonction,
                 points,
                 segments,
+                constructions,
             } => {
                 check(
                     fonction.len() <= 96
                         && (!fonction.is_empty() || !points.is_empty())
                         && segments.len() <= 32
+                        && constructions.len() <= 48
                         && points.len() <= 26
                         && points.iter().all(|[x, y]| x.abs() <= 9. && y.abs() <= 5.),
                     "Repère invalide ou trop complexe.",
@@ -573,16 +585,22 @@ impl Layout<'_> {
                         "Fonction non reconnue.",
                     )?;
                 }
-                let g = geometry::Plane {
-                    points: points.clone(),
-                    expression: fonction.clone(),
-                    objects: segments
-                        .iter()
-                        .map(|&[a, b]| (geometry::Relation::Segment, a, b))
-                        .collect(),
-                    ..Default::default()
-                };
-                check(g.valid(), "Segment sans points correspondants.")?;
+                let mut list: Vec<(String, Vec<usize>)> = segments
+                    .iter()
+                    .map(|&[a, b]| ("segment".to_string(), vec![a, b]))
+                    .collect();
+                // Les anciens segments ne désignent que des points : ils passent après eux.
+                let shift = list.len();
+                for c in constructions {
+                    check(c.de.len() <= 12, "Construction trop longue.")?;
+                    let de =
+                        c.de.iter()
+                            .map(|&i| if i >= points.len() { i + shift } else { i })
+                            .collect();
+                    list.push((c.objet.trim().to_lowercase(), de));
+                }
+                let g = geometry::Plane::from_parts(points, fonction, &list)
+                    .map_err(|e| e.to_string())?;
                 self.visual(self.width * 0.6, Kind::Geometry(g))
             }
             Frise { titre, jalons } => {

@@ -105,11 +105,17 @@ Pour les collégiens, les lycéens, les élèves du primaire et leurs parents, e
 
 ## Nouveautés de cette version (1 500 caractères)
 
-Version 0.1.1
-• Treize outils de sciences interactifs : circuits, optique, mécanique, ondes, molécules, tableau périodique, avancement, titrage, verrerie, mesures, génétique, écologie et graphiques.
-• Les graphiques de données prennent le style Workyt, avec un choix de couleurs assorti à la fiche.
-• Le tableau des données s'ouvre en grand dans sa propre fenêtre.
-• Nouvelles cartes mémoire avec la révision en 5 boîtes de Leitner.
+Version 0.1.3
+• Nouvelle géométrie dynamique : points, segments, droites, cercles et polygones qui se recalculent quand tu déplaces un point.
+• Intersections, milieux, perpendiculaires, parallèles, médiatrices et bissectrices en un clic.
+• Mesures de longueurs, d'angles et d'aires, mises à jour en direct.
+• Symétries, translations, rotations et homothéties.
+• Tape une équation comme y = 2x + 1, x = 3 ou x² + y² = 16 : la droite ou le cercle apparaît, avec des curseurs pour les lettres.
+• Courbes de fonctions et figures dans le même repère, avec leurs points d'intersection.
+• Une formule ou un nuage de points s'ouvre directement dans la géométrie.
+• L'IA peut construire une figure à partir d'une phrase.
+• Boutons en icônes, plus clairs.
+• Tes anciennes fiches s'ouvrent sans rien perdre.
 
 ## Termes de recherche (7 termes, 30 caractères chacun, 21 mots au total)
 

@@ -80,16 +80,25 @@ pub fn menu_section(ui: &mut Ui, ed: &mut Editor, latex: &str) -> bool {
     if parameters(ui, &f, &mut values) {
         ui.data_mut(|d| d.insert_temp(key, values.clone()));
     }
-    if ui
-        .button(format!(
-            "{}  Agrandir le graphique",
-            egui_phosphor::regular::CORNERS_OUT
-        ))
+    // Actions secondaires en icônes (nom au survol) ; l'insertion reste le bouton principal.
+    ui.horizontal(|ui| {
+        use egui_phosphor::regular as ph;
+        if super::widgets::icon_btn(ui, ph::CORNERS_OUT, "Agrandir le graphique", false).clicked() {
+            launch(ui.ctx(), latex, Some((f, related)), values);
+            ui.close();
+        }
+        if super::widgets::icon_btn(
+            ui,
+            ph::POLYGON,
+            "Ouvrir dans la géométrie : points sur la courbe, intersections, curseurs partagés",
+            false,
+        )
         .clicked()
-    {
-        launch(ui.ctx(), latex, Some((f, related)), values);
-        ui.close();
-    }
+        {
+            crate::ui::construction::request_formula(ui.ctx(), latex);
+            ui.close();
+        }
+    });
     ui.add_space(6.0);
     let btn = egui::Button::new(
         egui::RichText::new(format!(

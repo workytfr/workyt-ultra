@@ -303,6 +303,49 @@ pub fn icon_btn(ui: &mut Ui, icon: &str, tip: &str, active: bool) -> Response {
     }
 }
 
+/// Bouton carré à icône dessinée (pour les icônes que la police n'a pas), même allure
+/// qu'`icon_btn` : fond au survol, teinte orange quand il est actif, léger enfoncement.
+pub fn glyph_btn(
+    ui: &mut Ui,
+    tip: &str,
+    active: bool,
+    glyph: impl FnOnce(Rect, Color32, &mut Vec<Shape>),
+) -> Response {
+    let (rect, resp) = ui.allocate_exact_size(vec2(H, H), Sense::click());
+    let s = motion::press(ui.ctx(), resp.id, pressed(ui, &resp));
+    let enabled = ui.is_enabled();
+    let hovered = resp.hovered() && enabled;
+    let mut shapes = Vec::new();
+    if active || hovered {
+        shapes.push(Shape::rect_filled(
+            rect,
+            CornerRadius::same(theme::R_SM),
+            if active {
+                theme::ORANGE_WASH
+            } else {
+                theme::HOVER
+            },
+        ));
+    }
+    let color = if !enabled {
+        theme::MUTED.gamma_multiply(0.45)
+    } else if active {
+        theme::ORANGE_DARK
+    } else if hovered {
+        theme::INK
+    } else {
+        theme::INK2
+    };
+    glyph(rect, color, &mut shapes);
+    add_scaled(ui, rect.center(), s, shapes);
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, enabled, tip));
+    if tip.is_empty() {
+        resp
+    } else {
+        resp.on_hover_text(tip)
+    }
+}
+
 /// Pastille sélectionnable (filtres).
 pub fn chip(ui: &mut Ui, label: &str, selected: bool) -> Response {
     let font = theme::semibold(11.5);

@@ -55,7 +55,7 @@ pub(super) fn selection_source(ed: &Editor) -> String {
             }
             Block::Math(m) => serde_json::json!({"type":"formule","texte":m.src}),
             Block::Geometry(g) => {
-                serde_json::json!({"type":"repere","fonction":g.expression,"points":g.points,"objets":g.objects})
+                serde_json::json!({"type":"repere","objets":g.items.iter().map(|it|serde_json::json!({"nom":it.name,"definition":it.def})).collect::<Vec<_>>()})
             }
             Block::Shape(s) => {
                 serde_json::json!({"type":"forme","nom":s.shape.label(),"couleur":s.fill.map(|c|c.to_hex())})

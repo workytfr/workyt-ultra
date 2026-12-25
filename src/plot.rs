@@ -438,6 +438,50 @@ fn signature(ts: &[Tok]) -> Option<(&str, &str, &[Tok])> {
     }
 }
 
+/// Une équation à deux inconnues x et y (droite `x = 3`, cercle `x^2+y^2=4`…) : ses deux
+/// membres et ses lettres réglables. La géométrie en tire une droite ou un cercle.
+#[derive(Clone, Debug)]
+pub struct Implicit {
+    lhs: Ex,
+    rhs: Ex,
+    pub params: Vec<String>,
+}
+
+impl Implicit {
+    /// Membre de gauche moins membre de droite, en (x ; y).
+    pub fn eval(&self, values: &BTreeMap<String, f64>, x: f64, y: f64) -> f64 {
+        let mut env = values.clone();
+        for p in &self.params {
+            env.entry(p.clone()).or_insert_with(|| default_param(p));
+        }
+        env.insert("x".into(), x);
+        env.insert("y".into(), y);
+        self.lhs.eval(&env) - self.rhs.eval(&env)
+    }
+}
+
+pub fn read_implicit(latex: &str) -> Option<Implicit> {
+    let toks = tokenize(latex)?;
+    let parts: Vec<&[Tok]> = toks.split(|t| matches!(t, Tok::Op('='))).collect();
+    let [l, r] = parts.as_slice() else {
+        return None;
+    };
+    let parse = |ts: &[Tok]| -> Option<Ex> {
+        let mut p = P { t: ts, i: 0 };
+        let e = p.expr()?;
+        (p.i == ts.len()).then_some(e)
+    };
+    let (lhs, rhs) = (parse(l)?, parse(r)?);
+    let mut ids = Vec::new();
+    lhs.vars(&mut ids);
+    rhs.vars(&mut ids);
+    if !ids.iter().any(|v| v == "x" || v == "y") {
+        return None;
+    }
+    let params: Vec<String> = ids.into_iter().filter(|v| v != "x" && v != "y").collect();
+    (params.len() <= 4).then_some(Implicit { lhs, rhs, params })
+}
+
 pub fn read(latex: &str) -> Option<Func> {
     let toks = tokenize(latex)?;
     read_tokens(&toks)
@@ -595,47 +639,7 @@ pub struct Scene {
     pub legend: String,
 }
 
-pub fn fmt(v: f64) -> String {
-    if !v.is_finite() {
-        return "?".into();
-    }
-    let r = (v * 100.0).round() / 100.0;
-    let s = if (r - r.round()).abs() < 1e-9 {
-        format!("{}", r.round() as i64)
-    } else {
-        format!("{r:.2}")
-            .trim_end_matches('0')
-            .trim_end_matches('.')
-            .to_string()
-    };
-    s.replace('.', ",").replace('-', "−")
-}
-
-fn nice_step(span: f64) -> f64 {
-    let raw = span / 8.0;
-    let p = 10f64.powf(raw.log10().floor());
-    let m = raw / p;
-    p * if m < 1.5 {
-        1.0
-    } else if m < 3.5 {
-        2.0
-    } else if m < 7.5 {
-        5.0
-    } else {
-        10.0
-    }
-}
-
-pub fn ticks(a: f64, b: f64) -> Vec<f64> {
-    let step = nice_step(b - a);
-    let mut v = Vec::new();
-    let mut t = (a / step).ceil() * step;
-    while t <= b + 1e-9 && v.len() < 40 {
-        v.push(if t.abs() < step * 1e-6 { 0.0 } else { t });
-        t += step;
-    }
-    v
-}
+pub use crate::repere::{fmt, ticks};
 
 pub fn scene(f: &Func, values: &BTreeMap<String, f64>) -> Scene {
     // Pour A = B, les solutions sont les zéros de A − B.
@@ -817,11 +821,14 @@ pub fn scene(f: &Func, values: &BTreeMap<String, f64>) -> Scene {
     s
 }
 
+/// Couleurs des deux membres d'une équation (les deux premières du repère commun).
 pub const CURVE: [&str; 2] = ["#FF6A1A", "#2F86B3"];
 
 /// Le graphique en SVG (pour l'image insérée dans la fiche).
 pub fn svg(s: &Scene, w: f64, h: f64) -> String {
     let (ml, mr, mt, mb) = (16.0, 16.0, 16.0, 16.0);
+    use crate::repere::{hex, AXIS, GRID, LABEL};
+    let (grid, axis, label) = (hex(GRID), hex(AXIS), hex(LABEL));
     let pw = w - ml - mr;
     let ph = h - mt - mb;
     let sx = |x: f64| ml + (x - s.x0) / (s.x1 - s.x0) * pw;
@@ -832,7 +839,7 @@ pub fn svg(s: &Scene, w: f64, h: f64) -> String {
     let (xt, yt) = (ticks(s.x0, s.x1), ticks(s.y0, s.y1));
     for &x in &xt {
         o += &format!(
-            r##"<line x1="{0:.1}" y1="{1:.1}" x2="{0:.1}" y2="{2:.1}" stroke="#EFEAE2" stroke-width="1"/>"##,
+            r##"<line x1="{0:.1}" y1="{1:.1}" x2="{0:.1}" y2="{2:.1}" stroke="{grid}" stroke-width="1"/>"##,
             sx(x),
             mt,
             mt + ph
@@ -840,7 +847,7 @@ pub fn svg(s: &Scene, w: f64, h: f64) -> String {
     }
     for &y in &yt {
         o += &format!(
-            r##"<line x1="{1:.1}" y1="{0:.1}" x2="{2:.1}" y2="{0:.1}" stroke="#EFEAE2" stroke-width="1"/>"##,
+            r##"<line x1="{1:.1}" y1="{0:.1}" x2="{2:.1}" y2="{0:.1}" stroke="{grid}" stroke-width="1"/>"##,
             sy(y),
             ml,
             ml + pw
@@ -848,19 +855,19 @@ pub fn svg(s: &Scene, w: f64, h: f64) -> String {
     }
     let (ax, ay) = (sx(0.0f64.clamp(s.x0, s.x1)), sy(0.0f64.clamp(s.y0, s.y1)));
     o += &format!(
-        r##"<line x1="{ml}" y1="{ay:.1}" x2="{:.1}" y2="{ay:.1}" stroke="#635E5A" stroke-width="1.6"/>"##,
+        r##"<line x1="{ml}" y1="{ay:.1}" x2="{:.1}" y2="{ay:.1}" stroke="{axis}" stroke-width="1.6"/>"##,
         ml + pw
     );
     if s.x0 <= 0.0 && s.x1 >= 0.0 {
         o += &format!(
-            r##"<line x1="{ax:.1}" y1="{mt}" x2="{ax:.1}" y2="{:.1}" stroke="#635E5A" stroke-width="1.6"/>"##,
+            r##"<line x1="{ax:.1}" y1="{mt}" x2="{ax:.1}" y2="{:.1}" stroke="{axis}" stroke-width="1.6"/>"##,
             mt + ph
         );
     }
     for &x in &xt {
         if x != 0.0 {
             o += &format!(
-                r##"<text x="{:.1}" y="{:.1}" font-family="Montserrat" font-size="11" fill="#8C8883" text-anchor="middle">{}</text>"##,
+                r##"<text x="{:.1}" y="{:.1}" font-family="Montserrat" font-size="11" fill="{label}" text-anchor="middle">{}</text>"##,
                 sx(x),
                 (ay + 15.0).min(mt + ph - 2.0),
                 fmt(x)
@@ -870,7 +877,7 @@ pub fn svg(s: &Scene, w: f64, h: f64) -> String {
     for &y in &yt {
         if y != 0.0 {
             o += &format!(
-                r##"<text x="{:.1}" y="{:.1}" font-family="Montserrat" font-size="11" fill="#8C8883" text-anchor="end">{}</text>"##,
+                r##"<text x="{:.1}" y="{:.1}" font-family="Montserrat" font-size="11" fill="{label}" text-anchor="end">{}</text>"##,
                 (ax - 5.0).max(ml + 22.0),
                 sy(y) + 4.0,
                 fmt(y)
